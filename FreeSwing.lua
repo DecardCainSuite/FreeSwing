@@ -652,3 +652,23 @@ SlashCmdList.FREESWING = function(msg)
         if ns.OnChanged then ns.OnChanged() end
     end
 end
+
+-- Free UI layout: swing bars above the player frame (keys FS:MH, FS:OH, FS:RG), profile "Free UI"
+local LFL = LibStub and LibStub("LibFreeLayout-1.0", true)
+if LFL and LFL.RegisterApplier then
+    LFL:RegisterApplier("FreeSwing", function(layout)
+        if not (layout["FS:MH"] or layout["FS:OH"] or layout["FS:RG"]) then return end
+        if ns.profiles then ns.profiles:Set("Free UI", ns.profiles:Current()) end
+        local db = FreeSwingDB
+        if not (db and db.bars) then return end
+        for _, key in ipairs(BAR_KEYS) do
+            local e, c = layout["FS:" .. key], db.bars[key]
+            if e and c then
+                c.point, c.relPoint, c.x, c.y = e.point, e.point, e.x, e.y
+                c.width, c.height, c.scale = e.w or c.width, e.h or c.height, 1
+            end
+        end
+        if bars.MH then ApplyAll() end
+        if ns.OnChanged then ns.OnChanged() end
+    end)
+end
