@@ -83,6 +83,11 @@ local function Defaults(key)
         fontSize = 0, outline = "NONE",    -- size (0 = automatic) | NONE (shadow) | OUTLINE | THICKOUTLINE
         showIcon = false, iconSide = "LEFT",
         rangeDim = true,
+        -- 2.6.1, ranged bar: the Auto Shot "don't move" window (the last part of the reload, when moving delays the shot)
+        castWindow = info.swingType == 2 or key == "RG",
+        castTime = 0.5,
+        castColor = { 1, 0.25, 0.2, 0.55 },
+        castText = true,
     }
 end
 ns.Defaults = Defaults
@@ -254,8 +259,56 @@ function Bar:ApplyStyle()
     self.Time:SetShown(c.showTime)
 
     if self.Handle then self.Handle:SetShown(unlocked) end
+    StyleText(self.WindowText, c, math.max(6, size - 1))
+    self.WindowText:ClearAllPoints(); self.WindowText:SetPoint("BOTTOM", self, "TOP", 0, 2)
+    self:UpdateWindow()
     self:UpdateSpark()
     self:UpdateShown()
+end
+
+-- pure: width share of the window at the end of the bar (0..1); nil = no window
+function ns.CastWindowShare(castTime, duration)
+    if not castTime or castTime <= 0 or not duration or duration <= 0 then return nil end
+    return math.min(1, castTime / duration)
+end
+-- pure: state of the window. remaining time, cast time, moving -> "off" | "in" | "moving"
+function ns.CastWindowState(remaining, castTime, moving)
+    if not remaining or remaining <= 0 or remaining > castTime then return "off" end
+    return moving and "moving" or "in"
+end
+
+-- places the window on the bar for the current swing (or a sample one in the preview / unlock mode)
+function Bar:UpdateWindow()
+    local c = self:Config()
+    local dur = self.swingDuration or ((unlocked or self.isPreview) and 3.0) or nil
+    local share = c.castWindow and ns.CastWindowShare(tonumber(c.castTime) or 0.5, dur)
+    if not share then self.Window:Hide(); self.WindowText:Hide(); return end
+    local w = math.max(1, (self.Bar:GetWidth() or 0) * share)
+    self.Window:ClearAllPoints()
+    local side = c.reverse and "LEFT" or "RIGHT"
+    self.Window:SetPoint("TOP" .. side, self.Bar, "TOP" .. side, 0, 0)
+    self.Window:SetPoint("BOTTOM" .. side, self.Bar, "BOTTOM" .. side, 0, 0)
+    self.Window:SetWidth(w)
+    local col = c.castColor or { 1, 0.25, 0.2, 0.55 }
+    self.Window:SetVertexColor(col[1], col[2], col[3], (col[4] or 0.55) * 0.6)
+    self.Window:Show()
+    self.windowState = nil
+end
+-- each frame while the timer runs: brighter in the window, flashing text if you move in it
+function Bar:TickWindow(remaining)
+    local c = self:Config()
+    if not c.castWindow then return end
+    local moving = GetUnitSpeed and (GetUnitSpeed("player") or 0) > 0 or false
+    local st = ns.CastWindowState(remaining, tonumber(c.castTime) or 0.5, moving)
+    if st == self.windowState then return end
+    self.windowState = st
+    local col = c.castColor or { 1, 0.25, 0.2, 0.55 }
+    local a = col[4] or 0.55
+    self.Window:SetVertexColor(col[1], col[2], col[3], st == "off" and a * 0.6 or (st == "moving" and 1 or a))
+    if c.castText and st ~= "off" then
+        self.WindowText:SetText(st == "moving" and "|cffff4433MOVING - shot delayed|r" or "Don't move")
+        self.WindowText:Show()
+    else self.WindowText:Hide() end
 end
 
 function Bar:UpdateIcon()
@@ -314,6 +367,7 @@ function Bar:Clear()
     if not self.isPreview then self:SetScript("OnUpdate", nil) end
     local demo = unlocked and not self.isPreview
     self.Bar:SetValue(demo and 0.6 or 0)
+    if self.Window then self.WindowText:Hide(); self:UpdateWindow() end
     self.Time:SetText(demo and self:FormatTime(1.2, 3.0) or self:FormatTime(0, 0))
     self:UpdateSpark()
     self:UpdateShown()
@@ -327,6 +381,7 @@ function Bar:OnSwingUpdate()
     end
     local v = (self.swingDuration - remaining) / self.swingDuration
     self.Bar:SetValue(v)
+    if self.Window and self.Window:IsShown() then self:TickWindow(remaining) end
     self.Time:SetText(self:FormatTime(remaining, self.swingDuration))
     self:UpdateSpark()
 end
@@ -336,6 +391,7 @@ function Bar:StartSwing(duration)
     self.swingDuration = duration
     self.swingEnd = GetTime() + duration
     self.Bar:SetValue(0)
+    if self.Window then self:UpdateWindow() end
     self:SetScript("OnUpdate", self.OnSwingUpdate)
     self:UpdateShown()
 end
@@ -409,6 +465,10 @@ local function CreateBar(key, parent, getConfig, isPreview)
         if pts[3] == "h" then e:SetHeight(1) else e:SetWidth(1) end
         f.BorderThin[i] = e
     end
+    -- 2.6.1: Auto Shot window (ranged bar): a zone at the end of the bar, lit while you are in it, red if you move
+    f.Window = f.Bar:CreateTexture(nil, "OVERLAY", nil, 1)
+    f.Window:SetTexture("Interface\\Buttons\\WHITE8x8"); f.Window:Hide()
+    f.WindowText = art:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall"); f.WindowText:Hide()
     f.Spark = art:CreateTexture(nil, "OVERLAY")
     f.Spark:SetAtlas("ui-swingtimerbar-pip")
     f.Spark:SetBlendMode("ADD")
