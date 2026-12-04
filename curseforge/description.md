@@ -33,6 +33,10 @@ Main hand, off hand and ranged swing timers for WoW Forever.
 
 **Want more fonts?** Install [SharedMedia Additional Fonts](https://www.curseforge.com/wow/addons/shared-media-additional-fonts) (or any LibSharedMedia font pack): its fonts appear automatically in the font lists.
 
+## Auto Shot window
+
+- On the **Ranged** bar, the end of the swing shows the Auto Shot window ("don't move"): it lights up when you must stand still, and turns bright red with *MOVING - shot delayed* if you move. Length, colour and text can be set.
+
 ## Commands
 
 - `/swing` — options
