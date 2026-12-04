@@ -1,5 +1,6 @@
 ## Free Swing 2.6.2
 
+- **Unlock all**: this addon's move mode now also opens and closes with Free Hub's "Unlock all frames" button (or /free unlock, /free lock); its own unlock stays as before.
 - **Fixed**: the Auto Shot window raised an error in combat ("compare a secret number value"); moving is now read from the game's movement events.
 
 ## Free Swing 2.6.1
