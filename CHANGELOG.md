@@ -1,3 +1,7 @@
+## Free Swing 2.6.2
+
+- **Fixed**: the Auto Shot window raised an error in combat ("compare a secret number value"); moving is now read from the game's movement events.
+
 ## Free Swing 2.6.1
 
 - **Auto Shot "don't move" window** on the Ranged bar: the end of each reload is marked on the bar, lights up while you are in it, and turns bright red with a "MOVING - shot delayed" warning if you move then. Length (0.5 s by default), colour and text can be set (Behaviour page).

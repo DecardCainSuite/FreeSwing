@@ -295,10 +295,17 @@ function Bar:UpdateWindow()
     self.windowState = nil
 end
 -- each frame while the timer runs: brighter in the window, flashing text if you move in it
+-- moving flag from the game's events (never secret, unlike GetUnitSpeed in combat)
+do
+    local mv = CreateFrame("Frame")
+    pcall(mv.RegisterEvent, mv, "PLAYER_STARTED_MOVING")
+    pcall(mv.RegisterEvent, mv, "PLAYER_STOPPED_MOVING")
+    mv:SetScript("OnEvent", function(_, e) ns.moving = (e == "PLAYER_STARTED_MOVING") end)
+end
 function Bar:TickWindow(remaining)
     local c = self:Config()
     if not c.castWindow then return end
-    local moving = GetUnitSpeed and (GetUnitSpeed("player") or 0) > 0 or false
+    local moving = ns.moving and true or false   -- 2.6.2: movement events (GetUnitSpeed is secret in combat)
     local st = ns.CastWindowState(remaining, tonumber(c.castTime) or 0.5, moving)
     if st == self.windowState then return end
     self.windowState = st
