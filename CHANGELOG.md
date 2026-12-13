@@ -1,3 +1,8 @@
+## Free Swing 2.7.0
+
+- **Weapon unknown in combat**: when the game does not report the attack speed during a fight, the bar stays as it was instead of hiding.
+- **Saved position**: a bar moved before its first layout keeps its saved place instead of an error.
+
 ## Free Swing 2.6.2
 
 - **Profiles under your full name**: names have a space on this server and the game gave the first name only, so two characters with the same first name (Decard Exe, Decard Cainn) shared their profile. Each character is now known by its full name and takes over the profile it had (its own copy when it was its old personal profile).
