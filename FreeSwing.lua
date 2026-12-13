@@ -155,7 +155,9 @@ function Bar:HasWeapon()
     local _, oh, rg = AttackSpeeds()
     local v = (self.key == "OH") and oh or rg
     if IsSecret(v) then return true end
-    return v ~= nil and v > 0
+    -- nil in combat means "not known yet", not "no weapon": keep the bar as it is
+    if v == nil then return inCombat or self.swingEnd ~= nil end
+    return v > 0
 end
 
 function Bar:ShouldShow()
@@ -411,9 +413,12 @@ end
 
 -- Save position after dragging, as BOTTOM / BOTTOM offsets in the bar's own scale.
 function Bar:SaveGeometry()
+    -- before the first layout the rect reads as nil: keep the saved place
+    local left = self:GetLeft()
+    if not left or not self:GetBottom() then return end
     local c = self:Config()
     local s = self:GetScale()
-    local cx = self:GetLeft() + self:GetWidth() / 2
+    local cx = left + self:GetWidth() / 2
     c.point, c.relPoint = "BOTTOM", "BOTTOM"
     c.x = math.floor((cx - UIParent:GetWidth() / (2 * s)) + 0.5)
     c.y = math.floor(self:GetBottom() + 0.5)
