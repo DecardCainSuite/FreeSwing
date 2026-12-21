@@ -2,6 +2,11 @@
 
 Newest first. Each release's notes come from `CHANGELOG.md` at the time it was published.
 
+## Free Swing 2.8.0
+
+- **Class check in combat**: the class is checked before it is read, so a hidden value no longer raises an error in a fight.
+- **Lighter swing text**: the text is redrawn only when it changes.
+
 ## Free Swing 2.6.2
 
 - **Profiles under your full name**: names have a space on this server and the game gave the first name only, so two characters with the same first name (Decard Exe, Decard Cainn) shared their profile. Each character is now known by its full name and takes over the profile it had (its own copy when it was its old personal profile).

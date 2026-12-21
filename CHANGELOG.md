@@ -1,3 +1,8 @@
+## Free Swing 2.8.0
+
+- **Class check in combat**: the class is checked before it is read, so a hidden value no longer raises an error in a fight.
+- **Lighter swing text**: the text is redrawn only when it changes.
+
 ## Free Swing 2.7.0
 
 - **Weapon unknown in combat**: when the game does not report the attack speed during a fight, the bar stays as it was instead of hiding.
