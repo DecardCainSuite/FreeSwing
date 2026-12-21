@@ -115,10 +115,15 @@ end
 
 local function AttackSpeeds() return UnitAttackSpeed("player") end
 
+-- a secret class token is never compared or indexed: the last clean colour is kept instead
+local lastClassR, lastClassG, lastClassB
 local function ClassColor()
     local _, class = UnitClass("player")
-    local c = class and RAID_CLASS_COLORS and RAID_CLASS_COLORS[class]
-    if c then return c.r, c.g, c.b end
+    if not IsSecret(class) then
+        local c = class and RAID_CLASS_COLORS and RAID_CLASS_COLORS[class]
+        if c then lastClassR, lastClassG, lastClassB = c.r, c.g, c.b end
+    end
+    if lastClassR then return lastClassR, lastClassG, lastClassB end
     return 1, 1, 1
 end
 
@@ -372,7 +377,7 @@ function Bar:UpdateRange()
 end
 
 function Bar:Clear()
-    self.swingDuration, self.swingEnd = nil, nil
+    self.swingDuration, self.swingEnd, self.shownText = nil, nil, nil
     if not self.isPreview then self:SetScript("OnUpdate", nil) end
     local demo = unlocked and not self.isPreview
     self.Bar:SetValue(demo and 0.6 or 0)
@@ -391,7 +396,8 @@ function Bar:OnSwingUpdate()
     local v = (self.swingDuration - remaining) / self.swingDuration
     self.Bar:SetValue(v)
     if self.Window and self.Window:IsShown() then self:TickWindow(remaining) end
-    self.Time:SetText(self:FormatTime(remaining, self.swingDuration))
+    local text = self:FormatTime(remaining, self.swingDuration)
+    if text ~= self.shownText then self.shownText = text; self.Time:SetText(text) end   -- redraw only when the shown text changes
     self:UpdateSpark()
 end
 
@@ -399,6 +405,7 @@ function Bar:StartSwing(duration)
     if not duration or IsSecret(duration) or duration <= 0 then return end
     self.swingDuration = duration
     self.swingEnd = GetTime() + duration
+    self.shownText = nil
     self.Bar:SetValue(0)
     if self.Window then self:UpdateWindow() end
     self:SetScript("OnUpdate", self.OnSwingUpdate)
