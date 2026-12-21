@@ -160,8 +160,12 @@ function Bar:HasWeapon()
     local _, oh, rg = AttackSpeeds()
     local v = (self.key == "OH") and oh or rg
     if IsSecret(v) then return true end
-    -- nil in combat means "not known yet", not "no weapon": keep the bar as it is
-    if v == nil then return inCombat or self.swingEnd ~= nil end
+    -- nil means "not known right now", not "no weapon": keep the last answer read in clear, if any
+    if v == nil then
+        if self.knownWeapon ~= nil then return self.knownWeapon end
+        return inCombat or self.swingEnd ~= nil
+    end
+    self.knownWeapon = v > 0
     return v > 0
 end
 
@@ -336,12 +340,15 @@ end
 function Bar:FormatTime(remaining, duration)
     local c = self:Config()
     local fmt = "%." .. (c.decimals or 1) .. "f"
+    -- a countdown with no decimals rounds up: 0.4 s left shows 1, not 0, until the swing lands
+    local left = remaining
+    if (c.decimals or 1) == 0 and remaining > 0 then left = math.ceil(remaining) end
     if c.timeFormat == "elapsed" then
         return string.format(fmt, duration - remaining)
     elseif c.timeFormat == "both" then
-        return string.format(fmt .. " / " .. fmt, remaining, duration)
+        return string.format(fmt .. " / " .. fmt, left, duration)
     end
-    return string.format(fmt, remaining)
+    return string.format(fmt, left)
 end
 
 function Bar:UpdateSpark()
