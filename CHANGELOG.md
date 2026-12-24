@@ -1,4 +1,4 @@
-## Unreleased
+## Free Swing 2.8.1
 
 - **Weapon answer kept**: when the game gives no attack speed for a moment, a bar keeps the last answer it read instead of guessing.
 - **Countdown rounds up**: with 0 decimals, the time left shows 1 while 0.4 s remain, not 0.

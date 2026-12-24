@@ -2,6 +2,11 @@
 
 Newest first. Each release's notes come from `CHANGELOG.md` at the time it was published.
 
+## Free Swing 2.8.1
+
+- **Weapon answer kept**: when the game gives no attack speed for a moment, a bar keeps the last answer it read instead of guessing.
+- **Countdown rounds up**: with 0 decimals, the time left shows 1 while 0.4 s remain, not 0.
+
 ## Free Swing 2.8.0
 
 - **Class check in combat**: the class is checked before it is read, so a hidden value no longer raises an error in a fight.
