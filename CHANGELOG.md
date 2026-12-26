@@ -1,3 +1,7 @@
+## Free Swing 2.8.2
+
+- **Narrower options**: rows, tabs and the side list are tighter, so the options fit in a much smaller Free Hub window.
+
 ## Free Swing 2.8.1
 
 - **Weapon answer kept**: when the game gives no attack speed for a moment, a bar keeps the last answer it read instead of guessing.
