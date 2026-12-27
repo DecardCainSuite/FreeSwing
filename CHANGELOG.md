@@ -1,3 +1,7 @@
+## Free Swing 2.9.0
+
+- **Free UI layout**: a class with its own layout gets its own profile, so the swing bars of your other characters stay where they are.
+
 ## Free Swing 2.8.2
 
 - **Narrower options**: rows, tabs and the side list are tighter, so the options fit in a much smaller Free Hub window.

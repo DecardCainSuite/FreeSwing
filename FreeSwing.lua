@@ -742,9 +742,9 @@ end
 -- Free UI layout: swing bars above the player frame (keys FS:MH, FS:OH, FS:RG), profile "Free UI"
 local LFL = LibStub and LibStub("LibFreeLayout-1.0", true)
 if LFL and LFL.RegisterApplier then
-    LFL:RegisterApplier("FreeSwing", function(layout)
+    LFL:RegisterApplier("FreeSwing", function(layout, o)
         if not (layout["FS:MH"] or layout["FS:OH"] or layout["FS:RG"]) then return end
-        if ns.profiles then ns.profiles:Set("Free UI", ns.profiles:Current()) end
+        if ns.profiles then ns.profiles:Set(o and o.profile or "Free UI", ns.profiles:Current()) end
         local db = FreeSwingDB
         if not (db and db.bars) then return end
         for _, key in ipairs(BAR_KEYS) do
