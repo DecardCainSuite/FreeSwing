@@ -1,6 +1,7 @@
 ## Free Swing 2.9.0
 
 - **Free UI layout**: a class with its own layout gets its own profile, so the swing bars of your other characters stay where they are.
+- **Drop-down lists in Free Hub**: clicking a line of an open list works again.
 
 ## Free Swing 2.8.2
 
