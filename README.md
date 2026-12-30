@@ -9,8 +9,8 @@
 
 <table>
 <tr>
-<td width="50%" valign="top"><img src="curseforge/images/fs_2.png" alt="Text &amp; icon"><br><b>Text &amp; icon</b><br><sub>Name, time, decimals, icon, font and outline for each bar.</sub></td>
-<td width="50%" valign="top"><img src="curseforge/images/fs_3.png" alt="Behavior"><br><b>Behavior</b><br><sub>Show always, in combat, only while swinging, or never; dim when out of range.</sub></td>
+<td width="50%" valign="top"><img src="curseforge/images/fs_2.png" alt="Text &amp; icon"><br><b>Text &amp; icon</b><br><sub>Name, time, decimals, font and outline for each bar.</sub></td>
+<td width="50%" valign="top"><img src="curseforge/images/fs_3.png" alt="Auto Shot window"><br><b>Auto Shot window</b><br><sub>The end of the reload in red: moving then delays the shot.</sub></td>
 </tr>
 </table>
 

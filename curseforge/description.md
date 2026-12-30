@@ -11,8 +11,8 @@
 ## Gallery (title — description)
 
 1. `images/fs_1.png` — **Free Swing** — Swing timers at exactly the size you want.
-2. `images/fs_2.png` — **Text & icon** — Name, time, decimals, icon, font and outline for each bar.
-3. `images/fs_3.png` — **Behavior** — Show always, in combat, only while swinging, or never; dim when out of range.
+2. `images/fs_2.png` — **Text & icon** — Name, time, decimals, font and outline for each bar.
+3. `images/fs_3.png` — **Auto Shot window** — The end of the reload in red: moving then delays the shot. Shown always, in combat or only while swinging.
 
 ---
 
