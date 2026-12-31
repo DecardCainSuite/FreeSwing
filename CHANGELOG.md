@@ -1,3 +1,7 @@
+## Free Swing 2.9.1
+
+- **New icon**: the whole Free suite has new icons, one object per addon in the same colours, easier to tell apart in the AddOns list and in Free Hub.
+
 ## Free Swing 2.9.0
 
 - **Free UI layout**: a class with its own layout gets its own profile, so the swing bars of your other characters stay where they are.
