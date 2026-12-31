@@ -20,37 +20,46 @@
 
 # Free Swing
 
-Main hand, off hand and ranged swing timers for WoW Forever.
+![Main hand, off hand and ranged bars](https://raw.githubusercontent.com/DecardCainSuite/FreeSwing/main/curseforge/page/bars.webp)
 
-## Features
+Swing timers for your main hand, off hand and ranged weapon. Use them to time a Slam, to see your two weapons drift apart, or just to know when the next hit lands.
 
-- Three bars (main hand, off hand, ranged), each with its own size (no limit), scale, texture, colours, border and background.
-- Texts: name and time (remaining, elapsed or both, with decimals), **font with a live preview**, size and outline; optional weapon icon on either side.
-- Visibility: always, in combat, only while swinging, or hidden. Dims when your target is out of range.
-- Live preview in the options, test mode, copy a bar's style to the others.
-- **Unlock mode**: drag the bars, snap to each other or to a grid.
-- **Profiles**: every character gets its own profile automatically; copy another character's, export / import.
+## For hunters
 
-**Want more fonts?** Install [SharedMedia Additional Fonts](https://www.curseforge.com/wow/addons/shared-media-additional-fonts) (or any LibSharedMedia font pack): its fonts appear automatically in the font lists.
+Auto Shot needs you to stand still at the end of each swing. That moment is the red part of the ranged bar. Stop when it lights up, move again when the arrow is gone.
 
-## Auto Shot window
+If you move too early, the zone turns bright red and the bar says **MOVING - shot delayed**.
 
-- On the **Ranged** bar, the end of the swing shows the Auto Shot window ("don't move"): it lights up when you must stand still, and turns bright red with *MOVING - shot delayed* if you move. Length, colour and text can be set.
+![Auto Shot settings](https://raw.githubusercontent.com/DecardCainSuite/FreeSwing/main/curseforge/page/options.webp)
 
-## Commands
+## Make it yours
 
-- `/swing` — options
-- `/swing unlock` / `/swing lock` — move the bars
-- `/swing test` — simulate a swing on every bar
-- `/swing minimap` — show / hide the minimap button
-- `/swing reset [mh|oh|rg|all]` — reset one bar or all of them
-- `/swing <bar> width|height|scale <n>` — set a size directly (bar = mh, oh, rg or all)
+The three bars are separate. Each has its own size, texture, colours, font, border and weapon icon, and you can copy the look of one onto the others. The options show the result live.
 
-## Free Hub
+Keep them on screen all the time, only in combat, or only while a swing is running. They dim when your target is out of range.
 
-Free Swing works on its own. With **Free Hub** installed, its options open inside the hub next to the other Free addons, and a single minimap button replaces theirs.
+`/swing` opens the options, `/swing unlock` lets you move the bars, `/swing test` plays a swing on each of them.
 
-## Notes
+## What's new
 
-- Built for WoW Forever, using the game's swing event (the combat log is reserved to the game's own interface on this client).
-- Bug reports and ideas are welcome in the comments.
+**2.9.0**
+
+- With the Free UI layout, a class that needs its own places gets its own profile
+
+**2.8.1**
+
+- The countdown rounds up: it shows 1 until the swing lands, not 0
+- If the game hides your attack speed for a moment, the bar keeps the last one
+
+---
+
+Found a bug, or something missing? Tell me in the comments or on [GitHub](https://github.com/DecardCainSuite/FreeSwing/issues).
+
+Most windows on this page are drawn from the addon's own code, with sample data.
+
+
+## Support my work
+
+I make these addons on my own and they are free. If they are useful to you and you want to help, thank you!
+
+[![Ko-fi](https://raw.githubusercontent.com/DecardCainSuite/FreeHub/main/curseforge/page/kofi.png)](https://ko-fi.com/decardcain)[![PayPal](https://raw.githubusercontent.com/DecardCainSuite/FreeHub/main/curseforge/page/paypal.png)](https://paypal.me/flocautank)
